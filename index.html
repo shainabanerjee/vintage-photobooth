@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <title>Vintage Photobooth</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="booth">
+    <!-- Sign with chasing bulbs - vintage hollywood vibes -->
+    <header class="marquee">
+
+      <div class="marquee-inner">
+        <h1 class="marquee-title">Photos</h1>
+        <p class="marquee-sub"><span>★</span> 3 Poses <span>★</span></p>
+      </div>
+
+    </header>
+
+    <div class="cabinet">
+      <!-- Camera -->
+      <section id="cameraView" class="camera-view">
+        <div class="window">
+
+          <div class="preview">
+            <video id="video" autoplay playsinline muted></video>
+            <div id="countdown" class="countdown" aria-live="assertive"></div>
+            <div id="cameraMessage" class="camera-message">Requesting camera access…</div>
+          </div>
+
+        </div>
+
+        <p id="status" class="status" aria-live="polite"></p>
+
+        <div class="controls">
+          <button id="startBtn" class="start-btn" disabled>Start</button>
+          <button id="retryBtn" class="btn" hidden>Try camera again</button>
+        </div>
+
+      </section>
+
+      <!-- Delivery slot -->
+      <section class="delivery">
+        <div class="slot-plate">
+          <span id="slotLabel" class="slot-label">Photos here ▼</span>
+          <div class="slot"></div>
+        </div>
+
+        <div id="tray" class="tray" hidden>
+          <img id="stripImg" class="strip-img" alt="Your photo strip" />
+        </div>
+
+        <div id="stripControls" class="controls" hidden>
+          <button id="retakeBtn" class="btn">Retake</button>
+          <button id="downloadBtn" class="btn btn-primary">Download</button>
+        </div>
+
+      </section>
+    </div>
+
+    <p class="privacy">Photos stay in your browser. Nothing is uploaded or saved ;) </p>
+    <p class ="credits">Made with ❤️ by <a aria-label="Shaina" style="color: #fca3ed;" href="https://www.linkedin.com/in/shaina-banerjee/">Shaina</a></p>
+  </main>
+
+  <div id="flash" class="flash"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
