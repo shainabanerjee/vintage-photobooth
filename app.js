@@ -15,18 +15,22 @@
   // Elements
   const $ = (id) => document.getElementById(id);
   const video = $("video");
+
   const countdownEl = $("countdown");
   const cameraMessage = $("cameraMessage");
+
   const statusEl = $("status");
   const startBtn = $("startBtn");
   const retryBtn = $("retryBtn");
   const cameraView = $("cameraView");
+
   const tray = $("tray");
   const slotLabel = $("slotLabel");
   const stripImg = $("stripImg");
   const stripControls = $("stripControls");
   const retakeBtn = $("retakeBtn");
   const downloadBtn = $("downloadBtn");
+
   const flashEl = $("flash");
 
   let stream = null;
@@ -35,12 +39,10 @@
 
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-  // ---- Camera click (synthesized with Web Audio, no files needed) ----
-  // The only sound in the app: it plays once per photo, never during the countdown.
+  // Camera click (synthesized with Web Audio API, no files needed)
   let audioCtx = null;
   let clickBuffer = null;
 
-  // Must be called from a click/tap so mobile browsers allow sound.
   function unlockAudio() {
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;
@@ -57,6 +59,7 @@
     const rate = ctx.sampleRate;
     const buf = ctx.createBuffer(1, Math.floor(rate * 0.08), rate);
     const data = buf.getChannelData(0);
+
     const transient = (startSec, decaySec, level) => {
       const start = Math.floor(startSec * rate);
       const len = Math.floor(decaySec * 6 * rate);
@@ -64,6 +67,7 @@
         data[start + i] += (Math.random() * 2 - 1) * level * Math.exp(-i / (decaySec * rate));
       }
     };
+
     transient(0, 0.002, 1.0);    // open
     transient(0.045, 0.003, 0.6); // close
     return buf;
@@ -133,14 +137,20 @@
 
   function cameraErrorText(err) {
     switch (err && err.name) {
+
       case "NotAllowedError":
+
       case "SecurityError":
         return "Camera access was blocked. Allow camera access in your browser's settings, then try again.";
+
       case "NotFoundError":
+
       case "OverconstrainedError":
         return "No camera was found on this device.";
+
       case "NotReadableError":
         return "The camera is being used by another app. Close it and try again.";
+
       default:
         return "Couldn't start the camera. Please try again.";
     }
@@ -148,7 +158,9 @@
 
   function waitForVideo() {
     if (video.readyState >= 2 && video.videoWidth > 0) return Promise.resolve();
+
     return new Promise((resolve) => {
+
       const done = () => {
         if (video.videoWidth > 0) {
           video.removeEventListener("loadeddata", done);
@@ -156,6 +168,8 @@
           resolve();
         }
       };
+
+
       video.addEventListener("loadeddata", done);
       video.addEventListener("playing", done);
     });
@@ -231,8 +245,7 @@
 
   function buildStrip(photos) {
     const w = PHOTO_SIZE + STRIP_PAD * 2;
-    const h =
-      STRIP_PAD + photos.length * PHOTO_SIZE + (photos.length - 1) * STRIP_GAP + STRIP_FOOTER;
+    const h = STRIP_PAD + photos.length * PHOTO_SIZE + (photos.length - 1) * STRIP_GAP + STRIP_FOOTER;
     const canvas = document.createElement("canvas");
     canvas.width = w;
     canvas.height = h;
@@ -271,7 +284,9 @@
     try {
       for (let i = 0; i < PHOTO_COUNT; i++) {
         statusEl.textContent = `Pose ${i + 1} of ${PHOTO_COUNT}`;
+
         await countdown();
+
         if (!stream) throw new Error("Camera stopped");
         photos.push(captureFrame());
         flash();
@@ -286,16 +301,22 @@
       statusEl.textContent = "Developing…";
       const strip = buildStrip(photos);
       const blob = await canvasToBlob(strip);
+
       if (stripUrl) URL.revokeObjectURL(stripUrl);
       stripUrl = URL.createObjectURL(blob);
       stripImg.src = stripUrl;
+
       await stripImg.decode().catch(() => {});
       await printStrip();
+
+
     } catch (err) {
+
       console.error(err);
       countdownEl.textContent = "";
       statusEl.textContent = "Something went wrong. Try again.";
       startBtn.disabled = !stream;
+
     } finally {
       running = false;
     }
@@ -304,10 +325,12 @@
   // Slide the strip out of the slot, then show the buttons.
   function printStrip() {
     stopCamera(); // camera light off while viewing the strip
+
     cameraView.hidden = true;
     statusEl.textContent = "";
     stripControls.hidden = true;
     tray.hidden = false;
+
     slotLabel.textContent = "Printing…";
     slotLabel.classList.add("printing");
 
@@ -321,47 +344,57 @@
         if (finished) return;
         finished = true;
         clearTimeout(timer);
+
         stripImg.removeEventListener("animationend", onEnd);
         slotLabel.textContent = "Photos here ▼";
         slotLabel.classList.remove("printing");
         stripControls.hidden = false;
         stripControls.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
         resolve();
       };
+
       // Wait for the longest animation (develop) to end.
       const onEnd = (e) => {
         if (e.animationName === "develop") finish();
       };
+
       const timer = setTimeout(finish, PRINT_FALLBACK_MS);
       stripImg.addEventListener("animationend", onEnd);
+
     });
   }
 
   async function retake() {
     unlockAudio();
+
     tray.hidden = true;
     tray.classList.remove("printing");
     stripControls.hidden = true;
     cameraView.hidden = false;
     stripImg.removeAttribute("src");
+
     if (stripUrl) URL.revokeObjectURL(stripUrl);
     stripUrl = null;
     window.scrollTo({ top: 0, behavior: "smooth" });
+
     await startCamera();
     if (stream) runSession();
   }
 
   function download() {
     if (!stripUrl) return;
+
     const now = new Date();
     const pad = (n) => String(n).padStart(2, "0");
-    const stamp = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}-${pad(
-      now.getHours()
-    )}${pad(now.getMinutes())}${pad(now.getSeconds())}`;
+    const stamp = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}-${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}`;
     const a = document.createElement("a");
+    
     a.href = stripUrl;
     a.download = `photobooth-strip-${stamp}.png`;
     document.body.appendChild(a);
+
+
     a.click();
     a.remove();
   }
@@ -371,12 +404,15 @@
     unlockAudio(); // must happen inside the tap for mobile browsers
     runSession();
   });
+
+
   retryBtn.addEventListener("click", startCamera);
   retakeBtn.addEventListener("click", retake);
   downloadBtn.addEventListener("click", download);
 
-  // Release the camera when leaving; restart it when coming back (e.g. back/forward cache).
+  // Release the camera when leaving; restart it when coming back 
   window.addEventListener("pagehide", stopCamera);
+  
   window.addEventListener("pageshow", (e) => {
     if (e.persisted && !cameraView.hidden) startCamera();
   });
