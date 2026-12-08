@@ -4,6 +4,9 @@ A black-and-white photobooth that runs in your browser, inspired by the old chem
 
 Check out the deployed version here: https://vintage-photobooth-s4vq.onrender.com/
 
+<img width="1447" height="946" alt="Screenshot 2026-12-07 at 10 15 02 PM" src="https://github.com/user-attachments/assets/ca8bad54-6e8b-449c-b650-66696148f55f" />
+
+
 **Data Privacy Note:** Your photos never leave your browser. Nothing is uploaded, stored on a server, or saved anywhere unless you download it.
 
 ## Features
