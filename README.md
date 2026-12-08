@@ -12,12 +12,13 @@ Check out the deployed version here: https://vintage-photobooth-s4vq.onrender.co
 - Takes 3 photos, each with a 3-second countdown
 - Waits 2 seconds between photos so you can change poses
 - White flash and a camera click sound for each photo
+- Flash on/off switch next to the Start button
 - Prints the finished strip with a slide-out-of-the-slot animation
 - Retake the whole set with one tap
 - Downloads the strip as a single PNG
 - Works on desktop and mobile
 
-## Running it
+## Running it Locally
 
 You need [Node.js](https://nodejs.org) (any recent version). There's nothing to install.
 
@@ -45,7 +46,7 @@ PORT=3000 node server.js
 ## How it works
 
 1. **Camera.** On load, `app.js` asks for the front camera with `getUserMedia` and plays it in a `<video>` element. If access is blocked, no camera is found or another app is using it, a clear message and a "Try camera again" button appears.
-2. **Session.** Pressing **Start** runs three rounds. Each round shows the 3, 2, 1 countdown, captures a frame, flashes white, plays the click, then pauses for 2 seconds (except after the last photo).
+2. **Session.** Pressing **Start** runs three rounds. Each round shows the 3, 2, 1 countdown, captures a frame, flashes white (if the flash switch is on), plays the click, then pauses for 2 seconds (except after the last photo).
 3. **Capture.** Each frame is drawn onto a `<canvas>`, center-cropped to a square, mirrored, then converted to black and white with grain and a vignette.
 4. **Strip.** The three photos are stacked on one tall canvas with a white paper border and a date stamp, then turned into a PNG `Blob`.
 5. **Print.** The camera turns off, the camera window hides, and the strip slides out of the "PHOTOS HERE" slot. Retake and Download appear once the animation ends.
@@ -82,3 +83,4 @@ The look is based on the classic chemical photobooths still found in New York ba
 
 - **Flash and click.**
   A full-screen white overlay holds at full brightness for a moment, then fades over half a second. The click plays at the same instant.
+  A small switch to the right of Start turns the flash off (for example in a dark room, or for anyone sensitive to bright flashes). It's solid white with a filled bolt when on, and outlined when off, and it uses `aria-pressed` so screen readers announce its state. The click sound plays either way. The setting isn't saved, so the flash is on again after a reload. Start stays centred because the controls use a three-column grid with the switch in the right-hand column.

@@ -36,8 +36,14 @@
 
         <p id="status" class="status" aria-live="polite"></p>
 
-        <div class="controls">
+        <div class="controls camera-controls">
           <button id="startBtn" class="start-btn" disabled>Start</button>
+          <button id="flashBtn" class="flash-toggle" type="button" aria-pressed="true">
+            <svg class="flash-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" />
+            </svg>
+            <span>Flash <span id="flashState">On</span></span>
+          </button>
           <button id="retryBtn" class="btn" hidden>Try camera again</button>
         </div>
 

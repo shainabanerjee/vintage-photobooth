@@ -260,6 +260,80 @@ body {
   color: #000;
 }
 
+/* Start stays centred; the flash switch sits to its right. */
+.camera-controls {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  width: 100%;
+}
+
+.camera-controls .start-btn {
+  grid-column: 2;
+}
+
+.camera-controls .flash-toggle {
+  grid-column: 3;
+  justify-self: start;
+}
+
+.camera-controls .btn {
+  grid-column: 1 / -1;
+  justify-self: center;
+}
+
+/* Compact switch: solid white when on, outlined bolt when off */
+.flash-toggle {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 64px;
+  min-height: 56px;
+  margin-left: 18px;
+  padding: 6px 8px;
+  border: 2px solid #fff;
+  border-radius: 8px;
+  background: #fff;
+  color: #000;
+  font: 700 0.68rem var(--plate);
+  line-height: 1.2;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: center;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.flash-toggle > span {
+  display: flex;
+  flex-direction: column;
+}
+
+.flash-icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  fill: currentColor;
+}
+
+.flash-toggle[aria-pressed="false"] {
+  background: transparent;
+  color: #fff;
+  opacity: 0.75;
+}
+
+.flash-toggle[aria-pressed="false"] .flash-icon {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.flash-toggle:active {
+  transform: translateY(1px);
+}
+
 .btn:disabled,
 .start-btn:disabled {
   opacity: 0.35;

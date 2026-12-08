@@ -10,7 +10,7 @@
   const STRIP_GAP = 24;
   const STRIP_FOOTER = 110;
   const STRIP_BG = "#fbfbfb";
-  const PRINT_FALLBACK_MS = 6500; // in case animationend never fires
+  const PRINT_FALLBACK_MS = 6500; // in case animation end never fires
 
   // Elements
   const $ = (id) => document.getElementById(id);
@@ -32,10 +32,13 @@
   const downloadBtn = $("downloadBtn");
 
   const flashEl = $("flash");
+  const flashBtn = $("flashBtn");
+  const flashState = $("flashState");
 
   let stream = null;
   let running = false;
   let stripUrl = null;
+  let flashOn = true; // the white flash... the click sound plays either way
 
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -77,7 +80,6 @@
     if (!audioCtx || audioCtx.state !== "running" || !clickBuffer) return;
     const src = audioCtx.createBufferSource();
     src.buffer = clickBuffer;
-    // Remove the low end so it's a sharp click, not a thump.
     const hp = audioCtx.createBiquadFilter();
     hp.type = "highpass";
     hp.frequency.value = 1800;
@@ -185,6 +187,7 @@
 
   // ---- Capture ----
   function flash() {
+    if (!flashOn) return;
     flashEl.classList.remove("on");
     void flashEl.offsetWidth; // restart the animation
     flashEl.classList.add("on");
@@ -201,8 +204,7 @@
     countdownEl.textContent = "";
     countdownEl.classList.remove("tick");
   }
-
-  // Grab the current frame, center-cropped to a square and mirrored like the preview.
+  
   function captureFrame() {
     const vw = video.videoWidth;
     const vh = video.videoHeight;
@@ -222,8 +224,7 @@
     return canvas;
   }
 
-  // Punchy black & white with film grain and a soft vignette.
-  // Done by hand so it works in every browser (canvas ctx.filter isn't everywhere).
+  // Black & white with film grain and a soft vignette.
   function applyBlackAndWhite(ctx, w, h) {
     const img = ctx.getImageData(0, 0, w, h);
     const d = img.data;
@@ -324,7 +325,7 @@
 
   // Slide the strip out of the slot, then show the buttons.
   function printStrip() {
-    stopCamera(); // camera light off while viewing the strip
+    stopCamera(); //camera off while viewing the strip
 
     cameraView.hidden = true;
     statusEl.textContent = "";
@@ -401,10 +402,17 @@
 
   // Wire up
   startBtn.addEventListener("click", () => {
-    unlockAudio(); // must happen inside the tap for mobile browsers
+    unlockAudio(); 
     runSession();
   });
 
+
+  // Flash on/off. Can be changed any time, even mid-session!
+  flashBtn.addEventListener("click", () => {
+    flashOn = !flashOn;
+    flashBtn.setAttribute("aria-pressed", String(flashOn));
+    flashState.textContent = flashOn ? "On" : "Off";
+  });
 
   retryBtn.addEventListener("click", startCamera);
   retakeBtn.addEventListener("click", retake);
