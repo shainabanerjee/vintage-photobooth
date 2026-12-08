@@ -5,8 +5,16 @@
   --deco: "Futura", "Futura PT", "Century Gothic", "Avenir Next", "Trebuchet MS", sans-serif;
   --plate: "American Typewriter", "Courier New", Courier, monospace;
   --chrome: linear-gradient(180deg, #f4f4f4 0%, #b9b9b9 40%, #e6e6e6 55%, #8a8a8a 100%);
+  /* Strip width follows screen height so the whole strip fits on screen. */
   --strip-w: clamp(140px, 24vh, 220px);
-  --strip-w: clamp(140px, 24dvh, 220px);
+}
+
+/* dvh ignores the mobile browser toolbar. A second --strip-w line wouldn't work
+   as a fallback (custom properties aren't validated), so use @supports instead. */
+@supports (height: 1dvh) {
+  :root {
+    --strip-w: clamp(140px, 24dvh, 220px);
+  }
 }
 
 * {
@@ -268,7 +276,6 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0;
 }
 
 .slot-plate {
