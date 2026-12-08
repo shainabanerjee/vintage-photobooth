@@ -2,6 +2,8 @@
 
 A black-and-white photobooth that runs in your browser, inspired by the old chemical photobooths found in New York City bars. It takes three photos, prints them as a single vertical strip that slides out of a slot, and lets you download the strip as an image.
 
+Check out the deployed version here: https://vintage-photobooth-s4vq.onrender.com/
+
 **Data Privacy Note:** Your photos never leave your browser. Nothing is uploaded, stored on a server, or saved anywhere unless you download it.
 
 ## Features
